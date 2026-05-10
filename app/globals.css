@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border-soft: var(--border-soft);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-section-dark: var(--section-dark);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  
+  --radius-3xl: 2rem;
+  --radius-4xl: 3rem;
+}
+
+:root {
+  --background: #f1f8f6;
+  --foreground: #0a1210;
+  --primary: #0e2e29;
+  --primary-foreground: #f1f8f6;
+  --card: #ffffff;
+  --card-foreground: #0a1210;
+  --border-soft: #d1e3df;
+  --section-dark: #123c35;
+  --accent: #c7ff3f;
+  --accent-foreground: #123c35;
+  --border: #e2edea;
+  --input: #e2edea;
+  --ring: #c7ff3f;
+}
+
+.dark {
+  --background: #0a1210;
+  --foreground: #ecf3f2;
+  --primary: #ecf3f2;
+  --card: #14221f;
+  --card-foreground: #ecf3f2;
+  --border-soft: rgba(236, 243, 242, 0.08);
+  --section-dark: #060d0b;
+  --accent: #c7ff3f;
+  --accent-foreground: #123c35;
+}
+
+* {
+  border-color: var(--border-soft);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+  .grid-pattern {
+    background-image: 
+      linear-gradient(to right, rgba(0, 71, 56, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 71, 56, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .dark .grid-pattern {
+    background-image: 
+      linear-gradient(to right, rgba(199, 255, 63, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(199, 255, 63, 0.05) 1px, transparent 1px);
+  }
+}
